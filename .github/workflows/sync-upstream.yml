@@ -50,7 +50,7 @@ jobs:
       - name: Add upstream remote
         run: |
           git remote add upstream https://github.com/waditu/czsc.git 2>/dev/null || true
-          git fetch upstream master --force
+          git fetch upstream master:refs/remotes/upstream/master --force
           if [ "${{ inputs.sync_tags }}" != "false" ]; then
             git fetch upstream --tags --force || true
           fi
