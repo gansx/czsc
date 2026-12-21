@@ -1,7 +1,7 @@
 # Changelog
 
 本项目的版本变更记录，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
-通常遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)；本次 1.0.2 的维护者指定例外及破坏性变更见下文。
+通常遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)；历史版本 1.0.2 的维护者指定例外及破坏性变更见下文。
 
 > 1.0.X 之前的版本变更可在 git 历史与 [GitHub Releases](https://github.com/waditu/czsc/releases) 查看。
 
@@ -9,7 +9,23 @@
 
 ## [Unreleased]
 
-## [1.0.2] — 待发布
+## [1.0.3] — 2026-12-18
+
+### 修复
+
+- 恢复 `czsc.get_trading_dates(sdt, edt=None)` 和 Tushare 连接器的交易日查询。
+  内置离线 A 股日历更新至 2027 年，2027 年沪深两市快照共 243 个交易日。查询包含首尾交易日。
+- `risk_free_returns` 和 `resample_to_daily(only_trade_date=True)` 排除 A 股休市日，
+  休市区间返回保留字段的空表。无风险收益序列保留输入时区，日期索引改为批量转换。
+- 修复 Typer 0.29 下 `czsc schema` 读取参数类型失败的问题，保持已有 JSON 类型名。
+
+### 日期范围
+
+- `get_trading_dates`、`risk_free_returns` 和交易日重采样的有效范围为 2010-01-01 至 2027-12-31，
+  越界抛出 `ValueError`。自然日重采样可用 `only_trade_date=False`。
+- `is_trading_time` 在日历范围内排除 A 股休市日，范围外保留原有周时段规则。
+
+## [1.0.2] — 2026-10-16
 
 本次范围为 `v1.0.1` 之后已合并的 #347、#348、#349、#368。
 维护者于 2026-10-15 明确选择继续发布 1.0.2，同时保留 #368 的 34 项输出键迁移及新键契约，
